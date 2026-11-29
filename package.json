@@ -1,9 +1,10 @@
 {
-  "name": "nn-chat",
+  "name": "n-channel",
   "version": "1.0.0",
-  "description": "NNチャット",
+  "description": "Nちゃんねる - スレッド型掲示板",
   "main": "index.js",
   "scripts": {
+    "start": "node index.js",
     "test": "node --test"
   },
   "license": "MIT",

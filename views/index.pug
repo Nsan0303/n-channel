@@ -1,0 +1,25 @@
+extends layout
+
+block content
+  div.board-head
+    h1 #{boardTitle}
+    p.desc 誰でも閲覧できるスレッド型掲示板です。書き込みにはログインが必要です。
+    form.search(method="get" action="/")
+      input(type="search" name="q" value=q placeholder="スレッドタイトルを検索" maxlength="100")
+      button(type="submit") 検索
+      if q
+        a(href="/") 解除
+    p
+      a.button(href="/threads/new") ▼ 新規スレッド作成
+  div.thread-list
+    if q
+      p.note 「#{q}」の検索結果: #{threads.length}件
+    if threads.length === 0
+      p.note スレッドはまだありません。
+    else
+      ol
+        each t in threads
+          li
+            a(href=`/threads/${t.id}`) #{t.title}
+            span.count  (#{t._count.posts})
+            span.date  最終更新: #{t.updatedAtText}

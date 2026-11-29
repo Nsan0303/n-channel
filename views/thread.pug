@@ -1,0 +1,55 @@
+extends layout
+
+block title
+  | #{thread.title} - #{boardTitle}
+
+block content
+  p.nav-links
+    a(href="/") ■ 掲示板に戻る ■
+    |  
+    a(href="#bottom") 最新レスへ
+  h1.thread-title #{thread.title}
+  dl.posts
+    each post in thread.posts
+      dt(id=`res${post.number}`)
+        span.num #{post.number}
+        |  ：
+        span.name #{post.name}
+        |  ：#{post.createdAtText} ID:#{post.displayId}
+        if isAdmin
+          form.inline(method="post" action=`/posts/${post.id}/delete`)
+            input(type="hidden" name="csrfToken" value=csrfToken)
+            button.danger(type="submit") 削除
+      dd
+        each seg in post.segments
+          if seg.anchor
+            a.anchor(href=`#res${seg.anchor}`) #{seg.text}
+          else
+            | #{seg.text}
+  hr#bottom
+  if isClosed
+    p.closed このスレッドは#{limits.postsPerThread}を超えました。もう書けないので、新しいスレッドを立ててください。
+  else if user
+    form.post-form(method="post" action=`/threads/${thread.id}/posts`)
+      input(type="hidden" name="csrfToken" value=csrfToken)
+      label
+        | 名前
+        input(type="text" name="name" placeholder="名無しさん" maxlength=limits.name)
+      label
+        | 本文
+        textarea(name="content" rows="5" required maxlength=limits.content)
+      button(type="submit") 書き込む
+  else
+    p.login-note
+      | 書き込むには
+      a(href="/login") ログイン
+      | してください。
+  if isAdmin
+    form.admin(method="post" action=`/threads/${thread.id}/delete`)
+      input(type="hidden" name="csrfToken" value=csrfToken)
+      label.confirm
+        input(type="checkbox" required)
+        |  削除することを確認しました
+      button.danger(type="submit") このスレッドを削除する（管理者）
+  p
+    a(href="/") ■ 掲示板に戻る ■

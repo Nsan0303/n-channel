@@ -2,3 +2,7 @@ node_modules/
 *.log
 yarn.lock
 .env
+.env.*
+!.env.example
+users.htpasswd
+*.pem

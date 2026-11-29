@@ -1,0 +1,21 @@
+extends layout
+
+block title
+  | 新規スレッド作成 - #{boardTitle}
+
+block content
+  p
+    a(href="/") ■ 掲示板に戻る ■
+  h1.thread-title 新規スレッド作成
+  form.post-form(method="post" action="/threads")
+    input(type="hidden" name="csrfToken" value=csrfToken)
+    label
+      | タイトル
+      input(type="text" name="title" required maxlength=limits.title)
+    label
+      | 名前
+      input(type="text" name="name" placeholder="名無しさん" maxlength=limits.name)
+    label
+      | 本文
+      textarea(name="content" rows="8" required maxlength=limits.content)
+    button(type="submit") 新規スレッド作成

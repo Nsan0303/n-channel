@@ -1,0 +1,12 @@
+extends layout
+
+block title
+  | ERROR - #{boardTitle}
+
+block content
+  h1.error ＥＲＲＯＲ！
+  p.error-message #{message}
+  p
+    a(href=back) 戻る
+    |  / 
+    a(href="/") 掲示板トップ
