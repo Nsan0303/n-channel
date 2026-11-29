@@ -87,6 +87,25 @@ docker compose up -d
 4. Nginx に `bbs.nsan.jp` 用の server ブロックを追加し、`127.0.0.1:${APP_PORT}` へリバースプロキシ（設定例: [deploy/nginx-n-channel.conf](deploy/nginx-n-channel.conf)）
 5. `certbot certonly --webroot` で証明書を取得し、`nginx -t` 成功後に `systemctl reload nginx`
 
+### 本番環境の構成
+
+| 項目 | 値 |
+| --- | --- |
+| アプリのディレクトリ | `/opt/n-channel`（`.env`・`users.htpasswd` はここにのみ配置） |
+| Compose プロジェクト名 | `n-channel`（コンテナ `n-channel-app-1` / `n-channel-db-1`） |
+| DB ボリューム | `n-channel_db-data` |
+| アプリのポート | `127.0.0.1:8090` |
+| Nginx 設定 | `/etc/nginx/conf.d/n-channel.conf` |
+| 証明書 | `/etc/letsencrypt/live/bbs.nsan.jp/`（certbot の自動更新対象） |
+
+更新手順（ローカルで変更を push した後、VPS 上で実行）:
+
+```bash
+cd /opt/n-channel
+# ソースを更新（.env と users.htpasswd は上書きしない）
+docker compose up -d --build
+```
+
 ## 教材から改変した箇所
 
 - **データベース**: `Thread` モデルを追加し、`Post` に `threadId`・`number`（レス番号）・`name` を追加。1対多・カスケード削除。マイグレーションファイルを追加
